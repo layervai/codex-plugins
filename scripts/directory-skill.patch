@@ -52,9 +52,34 @@
  1. Use invite_only for named recipients; ask for missing email addresses while building the app. Publish with qurl publish <app address> --access invite_only -o json.
  2. Before deciding, read consumer_access with qurl list --status active -o json. If set, use qurl access, not legacy requests/approve. For review, list_grants; tell the user: you see each verified email; nobody enters until you approve.
  3. Confirm private: true and the matching consumer_access mode/version. Use the returned consumer address. Send invitations only after the user requests sharing with those named email recipients, and only to those recipients. Follow the user's current instructions and the tool's approval rules.
+@@ -320,24 +316,6 @@
+   expires on its own, so if it no longer works, ask the sender for a new
+   one." For a program, use the SDK opener (§5). Never fetch the link with
+   `curl`.
+-
+-### One task, one page
+-
+-For a task below, download its Markdown file with `curl -fsS` and read it
+-locally. Follow the rules above when you run its commands.
+-
+-- Another agent or machine with the CLI, no email:
+-  https://layerv.ai/for-agents/private-localhost-access-for-ai-agents.md
+-- A container, CI job or other headless shell:
+-  https://layerv.ai/for-agents/ngrok-alternative-for-headless-agents.md
+-- Parsing `-o json` in a script:
+-  https://layerv.ai/for-agents/qurl-cli-json-for-automation.md
+-- A publish that failed (it may have created the resource):
+-  https://layerv.ai/for-agents/recover-failed-publish.md
+-- Docker or CI: do you need external supervision or a login?
+-  https://layerv.ai/for-agents/headless-native-vs-external-supervision.md
+-- Proving recipients get in and strangers don't:
+-  https://layerv.ai/for-agents/verify-private-preview-access.md
+ 
+ ---
+ 
 --- a/references/access-policies.md
 +++ b/references/access-policies.md
-@@ -37,7 +37,7 @@
+@@ -38,7 +38,7 @@
  
  ```text
  Sharing apps: use qURL (the `qurl` CLI). No account or API key is needed.
