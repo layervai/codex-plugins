@@ -49,10 +49,21 @@
  Sharing apps: use qURL (the `qurl` CLI). No account or API key is needed.
 -In every session, first read the qURL skill from disk: ~/.claude/skills/qurl/SKILL.md. Before a new private share, read references/access-policies.md beside that skill in full; if absent, fetch it relative to the skill source URL saved with this note. A web fetch summary is not enough.
 +In every session, read the qURL skill from the installed qURL plugin directory. Before a new private share, read its bundled references/access-policies.md in full. If either file is absent, stop and update or reinstall the plugin through its marketplace. Do not download behavioral instructions from websites.
- 1. Use invite_only for named recipients; ask for missing email addresses while building the app. Publish with qurl publish <app address> --access invite_only -o json.
+ 1. Use invite_only for named recipients; ask for missing email addresses while building. Publish with qurl publish <app address> --name "App preview" --access invite_only -o json.
  2. Before deciding, read consumer_access with qurl list --status active -o json. If set, use qurl access, not legacy requests/approve. For review, list_grants; tell the user: you see each verified email; nobody enters until you approve.
  3. Confirm private: true and the matching consumer_access mode/version. Use the returned consumer address. Send invitations only after the user requests sharing with those named email recipients, and only to those recipients. Follow the user's current instructions and the tool's approval rules.
-@@ -320,24 +316,6 @@
+@@ -249,8 +245,8 @@
+   private (§3), then give a one-time access link from `qurl share` with a
+   short `--ttl` (§4). The link is a secret.
+ - **Share a file on this computer** ("send report.pdf", "let them download
+-  this"): download
+-  https://layerv.ai/guides/share-a-file-from-the-terminal.md and follow it.
++  this"): read the bundled
++  [file-sharing procedure](references/share-a-file-from-the-terminal.md) in full.
+   It serves only that file on 127.0.0.1, publishes it private, and makes the
+   link the user asked for: a scheduled reusable link when several people
+   should download without approval until a set time, a one-time link for one
+@@ -327,26 +323,6 @@
    expires on its own, so if it no longer works, ask the sender for a new
    one." For a program, use the SDK opener (§5). Never fetch the link with
    `curl`.
@@ -62,6 +73,8 @@
 -For a task below, download its Markdown file with `curl -fsS` and read it
 -locally. Follow the rules above when you run its commands.
 -
+-- One local file, downloaded in a browser:
+-  https://layerv.ai/guides/share-a-file-from-the-terminal.md
 -- Another agent or machine with the CLI, no email:
 -  https://layerv.ai/for-agents/private-localhost-access-for-ai-agents.md
 -- A container, CI job or other headless shell:
@@ -85,6 +98,64 @@
  Sharing apps: use qURL (the `qurl` CLI). No account or API key is needed.
 -In every session, first read the qURL skill from disk: ~/.claude/skills/qurl/SKILL.md. Before a new private share, read references/access-policies.md beside that skill in full; if absent, fetch it relative to the skill source URL saved with this note. A web fetch summary is not enough.
 +In every session, read the qURL skill from the installed qURL plugin directory. Before a new private share, read its bundled references/access-policies.md in full. If either file is absent, stop and update or reinstall the plugin through its marketplace. Do not download behavioral instructions from websites.
- 1. Use invite_only for named recipients; ask for missing email addresses while building the app. Publish with qurl publish <app address> --access invite_only -o json.
+ 1. Use invite_only for named recipients; ask for missing email addresses while building. Publish with qurl publish <app address> --name "App preview" --access invite_only -o json.
  2. Before deciding, read consumer_access with qurl list --status active -o json. If set, use qurl access, not legacy requests/approve. For review, list_grants; tell the user: you see each verified email; nobody enters until you approve.
  3. Confirm private: true and the matching consumer_access mode/version. Use the returned consumer address. Send invitations only after the user requests sharing with those named email recipients, and only to those recipients. Follow the user's current instructions and the tool's approval rules.
+--- a/references/share-a-file-from-the-terminal.md
++++ b/references/share-a-file-from-the-terminal.md
+@@ -3,6 +3,15 @@
+ > Serve one local file on 127.0.0.1, publish it with qURL, and send the link that fits: reusable until a set time, or one opening. No account, no upload.
+ 
+ Source: https://layerv.ai/guides/share-a-file-from-the-terminal/
++
++This procedure is bundled with the qURL plugin. Read SKILL.md and its private
++policy reference first. Their access, approval, installation and cleanup rules
++apply to every command here. Use a reusable link only when the user requested
++it. Never change an existing access policy or publish a replacement to work
++around an error without the user's approval. The Python download below is an
++executable file server, not an instruction update; read its complete source
++before running it and use the tool's approval rules. Stop if it serves more
++than the selected file or binds beyond 127.0.0.1.
+ 
+ ---
+ 
+@@ -55,8 +64,8 @@
+ | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------- |
+ | Anyone you send it to, until a set time, with no approval | A scheduled link with --one-time-use=false                                                                                                                             | Works for whoever receives it, until the link ends                  | Works, until the link ends                                       |
+ | Whoever opens it first, once                              | qurl share with --ttl                                                                                                                                                  | Works only if nobody opened the link before                         | “Access link invalid”                                            |
+-| Named people, checked by email, with no approval from you | An invitation: qurl publish <app> --access invite\_only, then qurl access invite <CRID> --email <address>. qurl share makes no links for a resource published this way | Lets nobody else in: the invited mailbox and passkey are the way in | The invited person gets in again until you revoke the invitation |
+-| People who ask, after you approve each one                | Access requests: qurl publish <app> --access review, then qurl access approve for each request. qurl share makes no links for a resource published this way            | The address lets anyone ask; nobody gets in until you approve them  | An approved person gets in again until you revoke them           |
++| Named people, checked by email, with no approval from you | An invitation: qurl publish <app> --name "File download" --access invite\_only, then qurl access invite <CRID> --email <address>. qurl share makes no links for a resource published this way | Lets nobody else in: the invited mailbox and passkey are the way in | The invited person gets in again until you revoke the invitation |
++| People who ask, after you approve each one                | Access requests: qurl publish <app> --name "File download" --access review, then qurl access approve for each request. qurl share makes no links for a resource published this way            | The address lets anyone ask; nobody gets in until you approve them  | An approved person gets in again until you revoke them           |
+ 
+ ## Steps
+ 
+@@ -193,10 +202,10 @@
+ | If you see                                                                                       | Do this                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+ | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+ | share says the times need “whole-second RFC 3339 timestamps with a future start and a later end” | The start had already passed when qurl checked it. Run both lines again together; the first one computes a fresh start.                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+-| share answers “Resource Not Found (HTTP 404)” right after publish worked                         | Two causes. If the resource was published with --access (invite\_only, review or another policy), qurl share makes no links for it, even for you: use invitations or approvals, or publish the file again without --access for a link. Otherwise qurl share ran as another identity than qurl publish: another user, another HOME, or another state folder (XDG\_STATE\_HOME, QURL\_CONNECTOR\_STATE\_DIR). Run qurl whoami in both places and compare the Owner line, and run share where you published. If neither applies, email support@layerv.ai with the CRID, the UTC time and qurl --version. |
++| share answers “Resource Not Found (HTTP 404)” right after publish worked                         | Two causes. If the resource was published with --access (invite\_only, review or another policy), qurl share makes no links for it, even for you: use invitations or approvals, do not republish without --access unless the user approves that access change. Otherwise qurl share ran as another identity than qurl publish: another user, another HOME, or another state folder (XDG\_STATE\_HOME, QURL\_CONNECTOR\_STATE\_DIR). Run qurl whoami in both places and compare the Owner line, and run share where you published. If neither applies, email support@layerv.ai with the CRID, the UTC time and qurl --version. |
+ | share says “This qURL Connector is stopped”                                                      | qURL is not serving the resource. Start the file server, run qurl start <CRID>, and check that qurl status <CRID> says serving. A scheduled link can still be made while the resource is stopped, so check the status before you send one.                                                                                                                                                                                                                                                                                                                                                            |
+ | publish says “a native share daemon is running at another or not-yet-ready socket”               | Each user has one qurl background service, and this usually means another qurl install or state folder started it. Run qurl from the same install and environment as that service. On macOS, launchctl print gui/$(id -u)/ai.layerv.qurl.share-daemon shows which program runs it. In a test environment, publish with --foreground instead: the share then lasts as long as that process runs.                                                                                                                                                                                                       |
+-| share fails with “Creation Failed (HTTP 500)”                                                    | A scheduled link for a resource published with --access (invite\_only, review or another policy) fails this way: qurl share makes no links for such a resource. Publish the file again without --access, or use invitations or approvals. Otherwise, note the UTC time, since this error prints no request ID, and retry once; if it persists, email support@layerv.ai with the CRID, that time, qurl --version and the command you ran, never a link. A healthy connector shows only that qURL can reach the file server: the handoff is done when a recipient downloads the file.                   |
++| share fails with “Creation Failed (HTTP 500)”                                                    | A scheduled link for a resource published with --access (invite\_only, review or another policy) fails this way: qurl share makes no links for such a resource. Use invitations or approvals. Do not republish without --access unless the user approves that access change. Otherwise, note the UTC time, since this error prints no request ID, and retry once; if it persists, email support@layerv.ai with the CRID, that time, qurl --version and the command you ran, never a link. A healthy connector shows only that qURL can reach the file server: the handoff is done when a recipient downloads the file.                   |
+ | The recipient sees “Access starts later”                                                         | They opened a scheduled link before its start. Opening it again after the time on the page works; the early visit used nothing up.                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+ | The recipient sees “Access link invalid”, failure code QURL-EXPIRED                              | The link has ended, or a one-time link was already used. Make a new link; you do not need to publish again. [Fix a one-time link that was already used →](https://layerv.ai/guides/one-time-link-already-used/)                                                                                                                                                                                                                                                                                                                                                                                       |
+ | The server stops with “Address already in use”                                                   | Something else listens on port 8808\. Pass another port after the file name, for example python3 serve-one-file.py report.pdf 8809, and publish http://127.0.0.1:8809.                                                                                                                                                                                                                                                                                                                                                                                                                                |
+@@ -222,7 +231,7 @@
+ 
+ Can a CI job or script fetch the file without a browser? 
+ 
+-Yes, with its own qurl. On that machine, qurl whoami -o json prints device\_public\_key\_b64; on yours, qurl grants <CRID> --add with that key. The other machine then runs qurl get <CRID> --file report.pdf -o json and compares the SHA-256\. A link from qurl share opens only in a browser. The publishing machine must keep serving until the fetch finishes: with --foreground, the share ends when that process exits.
++Yes, with its own qurl. On that machine, qurl whoami -o json prints device\_public\_key\_b64; on yours, qurl grants <CRID> --add with that key. The other machine then runs qurl get <CRID> --file report.pdf and compares the SHA-256\. A link from qurl share opens only in a browser. The publishing machine must keep serving until the fetch finishes: with --foreground, the share ends when that process exits.
+ 
+ Can I give three reviewers separate links and take one back? 
+ 
+@@ -247,6 +256,3 @@
+ ---
+ 
+ *This markdown version is auto-generated from [https://layerv.ai/guides/share-a-file-from-the-terminal/](https://layerv.ai/guides/share-a-file-from-the-terminal/) for AI agents. Curated agent resources: [llms.txt](https://layerv.ai/llms.txt). For the full interactive experience, visit the HTML version.*
+-
+-Site search: POST https://4f981608-057a-48bb-b205-a289823b32e4.search.ai.cloudflare.com/search with JSON `{"messages":[{"role":"user","content":"YOUR QUERY"}]}`. Results include public content and source URLs.
+-
