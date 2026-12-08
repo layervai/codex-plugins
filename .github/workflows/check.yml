@@ -54,7 +54,11 @@ jobs:
           curl -fsSL --proto '=https' --retry 5 --retry-all-errors --retry-delay 10 \
             --connect-timeout 15 --max-time 60 \
             https://layerv.ai/skills/qurl/references/access-policies.md -o "$source_dir/references/access-policies.md"
+          curl -fsSL --proto '=https' --retry 4 --retry-delay 5 --retry-all-errors \
+            --connect-timeout 15 --max-time 60 --max-filesize 1048576 \
+            https://layerv.ai/guides/share-a-file-from-the-terminal.md -o "$source_dir/references/share-a-file-from-the-terminal.md"
           git -C "$source_dir" apply "$GITHUB_WORKSPACE/scripts/directory-skill.patch"
+          cmp "$source_dir/references/share-a-file-from-the-terminal.md" plugins/qurl/skills/qurl/references/share-a-file-from-the-terminal.md
           cmp "$source_dir/references/access-policies.md" "plugins/qurl/$reference"
           if cmp -s "$served" "$bundled"; then
             echo "ok: $bundled matches the patched served skill ($(sha256sum < "$bundled" | cut -c1-12))"
