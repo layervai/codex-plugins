@@ -1,10 +1,8 @@
 # LayerV plugins for Codex
 
-**Identity first, then connection.** qURL uses cryptographic invisibility to
-keep your local app unreachable through qURL until the request is authorized.
-LayerV builds qURL on the OpenNHP protocol. Share with an approved person or
-agent, without deployment, a publisher account, an API key or a public inbound
-app port.
+Share the app running on your machine privately with qURL, straight from
+Codex: no deploy, no account, no API key, no signup. Only people you invite
+or approve get in, and they just click the link.
 
 Install it with two commands:
 
@@ -19,7 +17,7 @@ with ana@example.com"), or type one of the plugin's commands:
 | Type | What it does |
 |---|---|
 | `$qurl:share [who]` | Share the app you're working on privately: email invitations, email sign-in, review, approved passkeys or a contract. Asks who it's for. |
-| `$qurl:approve [who or what] [CRID]` | Decide a waiting request: a verified email (review), a passkey's approval details, a contract entitlement from your backend, or a six-digit code. Never by name. |
+| `$qurl:approve [who or what] [CRID]` | Decide a waiting request: a verified email (review), a passkey's approval details, or a contract entitlement from your backend. Never by name. |
 | `$qurl:access [change] [CRID]` | See who is invited and who has access; invite more addresses, resend, remove someone, or change the mode. |
 
 ## Complete your first share
