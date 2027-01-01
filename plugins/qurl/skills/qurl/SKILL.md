@@ -281,6 +281,13 @@ public launch needs a host.
 
 ### What to tell the user
 
+The **Airlock** is the page visitors see before they connect. It can show
+the resource name, publisher status and access rule. For a private resource,
+someone who knows the stable Airlock address still needs permission. A
+one-time qURL carries access. Keep it out of public posts, logs and screenshots.
+Use the published resource address for the Airlock. Never derive it by
+editing an access link.
+
 Keep each explanation to a sentence or two, the first time it comes up. Skip
 protocol details unless they ask.
 
